@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jesutobi Kusa — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #141414;
+    --paper: #F5F2ED;
+    --cream: #EDE9E1;
+    --gold: #B8956A;
+    --gold-lt: #D4B48A;
+    --muted: #7A756D;
+    --rule: #D5CFC5;
+    --white: #FAFAF8;
+    --tag-bg: #E8E3DA;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 80px 5% 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-lt), var(--gold));
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: end;
+  }
+  .header-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--white);
+  }
+  .header-title {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 12px;
+  }
+  .header-meta {
+    text-align: right;
+    font-size: 0.82rem;
+    color: #999;
+    line-height: 2;
+  }
+  .header-meta a { color: var(--gold-lt); text-decoration: none; }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--cream);
+    border-bottom: 1px solid var(--rule);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  nav ul {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 5%;
+    list-style: none;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+  nav a {
+    display: block;
+    padding: 14px 20px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  nav a:hover { color: var(--ink); border-color: var(--gold); }
+
+  /* ── MAIN ── */
+  main { max-width: 900px; margin: 0 auto; padding: 0 5%; }
+
+  /* ── SECTION ── */
+  section { padding: 60px 0; border-bottom: 1px solid var(--rule); }
+  section:last-child { border-bottom: none; }
+
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 28px;
+    line-height: 1.2;
+  }
+
+  /* ── ABOUT ── */
+  .about-body {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: #3A3530;
+    max-width: 680px;
+  }
+  .about-body p + p { margin-top: 16px; }
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    margin-top: 40px;
+    border: 1px solid var(--rule);
+  }
+  .stat {
+    background: var(--white);
+    padding: 24px 20px;
+    text-align: center;
+  }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.73rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 6px;
+    display: block;
+  }
+
+  /* ── TIMELINE / WORK CARDS ── */
+  .work-grid { display: flex; flex-direction: column; gap: 2px; }
+
+  .work-card {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    padding: 32px;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+  .work-card:hover { border-color: var(--gold); }
+
+  .work-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .work-company {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .work-role {
+    font-size: 0.82rem;
+    color: var(--gold);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 3px;
+  }
+  .work-period {
+    font-size: 0.78rem;
+    color: var(--muted);
+    white-space: nowrap;
+    padding-top: 4px;
+    font-style: italic;
+  }
+  .work-desc {
+    font-size: 0.93rem;
+    color: #4A4540;
+    line-height: 1.65;
+    margin-bottom: 20px;
+  }
+
+  /* ── TAGS ── */
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .tag {
+    background: var(--tag-bg);
+    color: var(--muted);
+    font-size: 0.72rem;
+    padding: 4px 10px;
+    letter-spacing: 0.05em;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ── CAMPAIGNS ── */
+  .campaigns-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 2px;
+  }
+  .campaign-card {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .campaign-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+
+  .campaign-employer {
+    font-size: 0.7rem;
+    color: var(--gold);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .campaign-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .campaign-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+    flex: 1;
+    margin-bottom: 18px;
+  }
+  .campaign-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .metric {
+    background: var(--ink);
+    color: var(--gold-lt);
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 4px 10px;
+    letter-spacing: 0.04em;
+  }
+  .campaign-link {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--gold);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--gold-lt);
+    padding-bottom: 1px;
+    width: fit-content;
+    transition: color 0.2s;
+  }
+  .campaign-link:hover { color: var(--ink); }
+
+  /* ── PUBLICATIONS ── */
+  .pub-list { display: flex; flex-direction: column; gap: 2px; }
+  .pub-item {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    padding: 22px 28px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    transition: border-color 0.2s;
+  }
+  .pub-item:hover { border-color: var(--gold); }
+  .pub-year {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--rule);
+    min-width: 52px;
+    padding-top: 2px;
+  }
+  .pub-body { flex: 1; }
+  .pub-outlet {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .pub-title {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 5px;
+  }
+  .pub-context {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.55;
+    margin-bottom: 10px;
+  }
+  .pub-link {
+    font-size: 0.75rem;
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px solid var(--gold-lt);
+    padding-bottom: 1px;
+    transition: color 0.2s;
+  }
+  .pub-link:hover { color: var(--ink); }
+
+  /* ── WORK SAMPLES ── */
+  .samples-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 2px;
+  }
+  .sample-card {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    padding: 24px;
+    transition: border-color 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sample-card:hover { border-color: var(--gold); }
+  .sample-type {
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+  .sample-title {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .sample-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.55;
+    flex: 1;
+  }
+  .sample-link {
+    font-size: 0.75rem;
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px solid var(--gold-lt);
+    width: fit-content;
+    padding-bottom: 1px;
+  }
+  .sample-link:hover { color: var(--ink); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: #888;
+    padding: 40px 5%;
+    font-size: 0.8rem;
+    text-align: center;
+  }
+  footer a { color: var(--gold-lt); text-decoration: none; }
+
+  @media (max-width: 600px) {
+    .header-inner { grid-template-columns: 1fr; }
+    .header-meta { text-align: left; }
+    .work-card-header { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="header-inner">
+    <div>
+      <h1 class="header-name">Jesutobi<br>Olutola Kusa</h1>
+      <p class="header-title">Brand · Communications · Campaign Management</p>
+    </div>
+    <div class="header-meta">
+      Lagos, Nigeria<br>
+      <a href="mailto:olutolakusa@gmail.com">olutolakusa@gmail.com</a><br>
+      <a href="https://linkedin.com/in/olutolakusa" target="_blank">linkedin.com/in/olutolakusa</a><br>
+      +234 903 714 8499
+    </div>
+  </div>
+</header>
+
+<!-- ── NAV ── -->
+<nav>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#campaigns">Campaigns</a></li>
+    <li><a href="#publications">Press &amp; Coverage</a></li>
+    <li><a href="#samples">Work Samples</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <p class="section-label">Profile</p>
+  <h2 class="section-heading">10+ Years Building Brands<br>Across African Markets</h2>
+  <div class="about-body">
+    <p>I am a Lagos-based communications and campaign professional whose career has taken me across some of the most consequential moments in African brand marketing — from helping position Moniepoint as Nigeria's dominant consumer fintech to leading communications for Helium Health as it expanded into Africa's digital health infrastructure story.</p>
+    <p>My work sits at the intersection of narrative and operations: I build the strategy, manage the delivery, and produce the reporting that holds it accountable. Whether that is a USD 150,000 monthly live events media budget, a national BBNaija headline sponsorship, or a Forbes Africa brand supplement, the approach is consistent — client-first, detail-oriented, and grounded in measurable outcomes.</p>
+    <p>I have worked across healthcare, fintech, technology, entertainment, and FMCG, in Nigeria, Ghana, Kenya, Rwanda, the Gulf, and the diaspora Afrobeats market in North America.</p>
+  </div>
+  <div class="stats-row">
+    <div class="stat">
+      <span class="stat-number">10+</span>
+      <span class="stat-label">Years' Experience</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">300+</span>
+      <span class="stat-label">Live Events Marketed</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">600K</span>
+      <span class="stat-label">App Downloads</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">150K</span>
+      <span class="stat-label">New Business Accounts</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">$150K</span>
+      <span class="stat-label">Monthly Media Budget</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">25%</span>
+      <span class="stat-label">Product Adoption Lift</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── EXPERIENCE ── -->
+<section id="experience">
+  <p class="section-label">Career Timeline</p>
+  <h2 class="section-heading">Where I Have Worked</h2>
+
+  <div class="work-grid">
+
+    <div class="work-card">
+      <div class="work-card-header">
+        <div>
+          <div class="work-company">Helium Health</div>
+          <div class="work-role">Brand &amp; Communications Lead</div>
+        </div>
+        <div class="work-period">Feb 2025 – Present</div>
+      </div>
+      <p class="work-desc">Lead brand and communications strategy across HeliumOS, HeliumDoc, Data and Public Health Solutions — Africa's most widely deployed healthcare EMR platform. Manage media relations across Africa and the Gulf Cooperation Council, support executive visibility and partner communications, and coordinate brand delivery across government, funder, and institutional stakeholders. Key output: the Forbes Africa Helium Health supplement — a 14-page brand-funded editorial feature in partnership with Forbes Africa.</p>
+      <div class="tags">
+        <span class="tag">Healthcare</span>
+        <span class="tag">Brand Strategy</span>
+        <span class="tag">Media Relations</span>
+        <span class="tag">Forbes Africa</span>
+        <span class="tag">Stakeholder Comms</span>
+        <span class="tag">GCC</span>
+        <span class="tag">Nigeria</span>
+        <span class="tag">Kenya</span>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-card-header">
+        <div>
+          <div class="work-company">Moniepoint Inc.</div>
+          <div class="work-role">Marketing Manager → Associate Brand Manager</div>
+        </div>
+        <div class="work-period">Nov 2022 – Dec 2024</div>
+      </div>
+      <p class="work-desc">Joined as Associate Brand Manager and was promoted to Marketing Manager within a year. Led GTM and growth for the personal banking product (25% adoption lift) and developed the savings product launch strategy. Drove the BBNaija All Stars 2023 headline sponsorship campaign — Africa's largest entertainment platform — coordinating brand integration across 3 months of live programming and delivering 150,000 new business accounts and 600,000 app downloads. Used Grafana and Customer.io to track performance end to end.</p>
+      <div class="tags">
+        <span class="tag">Fintech</span>
+        <span class="tag">GTM</span>
+        <span class="tag">BBNaija</span>
+        <span class="tag">CRM</span>
+        <span class="tag">Performance Marketing</span>
+        <span class="tag">Savings Product</span>
+        <span class="tag">Personal Banking</span>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-card-header">
+        <div>
+          <div class="work-company">Duke Concept Entertainment</div>
+          <div class="work-role">Marketing Manager</div>
+        </div>
+        <div class="work-period">Jun 2021 – Dec 2022</div>
+      </div>
+      <p class="work-desc">Duke Concept is the New York-based Afrobeats production company behind Burna Boy's Hollywood Bowl debut, Burna Boy at Madison Square Garden, and North American tours for Wizkid, Davido, Fireboy DML, and Omah Lay — in partnership with Live Nation. Managed digital marketing for 300+ live events and tours simultaneously, with monthly Meta budgets up to USD 150,000. Ran audience analysis, performance reporting, and worked across editorial, PR, and management to align campaign execution with ticket sales goals. Also managed the Let's Gidi Fest brand and campaigns.</p>
+      <div class="tags">
+        <span class="tag">Afrobeats</span>
+        <span class="tag">Live Events</span>
+        <span class="tag">Paid Social</span>
+        <span class="tag">Meta Analytics</span>
+        <span class="tag">Tour Marketing</span>
+        <span class="tag">Live Nation</span>
+        <span class="tag">North America</span>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-card-header">
+        <div>
+          <div class="work-company">Co-creation Hub (CcHUB)</div>
+          <div class="work-role">Communications Manager</div>
+        </div>
+        <div class="work-period">Aug 2021 – Mar 2022</div>
+      </div>
+      <p class="work-desc">CcHUB is Africa's leading technology innovation centre, operating in Nigeria, Kenya, and Rwanda. Managed corporate, product, and internal communications across three countries, developed press materials and speaker briefs, and built media relationships in the African tech ecosystem. Supported external communications around the iHub acquisition (Kenya), programme launches, and investor and partner reporting. Translated complex technology and development programme work into accessible narratives for funders and media.</p>
+      <div class="tags">
+        <span class="tag">Tech Ecosystem</span>
+        <span class="tag">PR</span>
+        <span class="tag">Donor Comms</span>
+        <span class="tag">Nigeria</span>
+        <span class="tag">Kenya</span>
+        <span class="tag">Rwanda</span>
+        <span class="tag">Innovation</span>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-card-header">
+        <div>
+          <div class="work-company">T&amp;T Holdings</div>
+          <div class="work-role">Communications Specialist</div>
+        </div>
+        <div class="work-period">Aug 2017 – Jul 2021</div>
+      </div>
+      <p class="work-desc">Four-year tenure designing and executing integrated communication and marketing strategies across multiple client accounts. Managed social media, customer engagement campaigns, media channel research, and communication budgets for strong ROI. Built a foundation of operational rigour and multi-stakeholder management that underpins the rest of the career.</p>
+      <div class="tags">
+        <span class="tag">Integrated Campaigns</span>
+        <span class="tag">Social Media</span>
+        <span class="tag">Budget Management</span>
+        <span class="tag">Content</span>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-card-header">
+        <div>
+          <div class="work-company">Earlier Roles</div>
+          <div class="work-role">Madison &amp; Park · GDM Group · Criteo · Cool FM</div>
+        </div>
+        <div class="work-period">2011 – 2017</div>
+      </div>
+      <p class="work-desc">Built foundational skills across agency account management (Criteo — programmatic/ad tech), brand creative leadership (GDM Group), marketing communications (Madison &amp; Park), and broadcast (Cool FM 96.9 OAP internship). The Criteo tenure is particularly relevant — first hands-on exposure to digital advertising operations, campaign tracking, and client account management in a global ad tech environment.</p>
+      <div class="tags">
+        <span class="tag">Ad Tech</span>
+        <span class="tag">Account Management</span>
+        <span class="tag">Brand Creative</span>
+        <span class="tag">Broadcast</span>
+        <span class="tag">Agency</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── CAMPAIGNS ── -->
+<section id="campaigns">
+  <p class="section-label">Selected Work</p>
+  <h2 class="section-heading">Campaigns &amp; Initiatives</h2>
+
+  <div class="campaigns-grid">
+
+    <div class="campaign-card">
+      <div class="campaign-employer">Helium Health · 2025</div>
+      <div class="campaign-title">Forbes Africa Brand Supplement</div>
+      <p class="campaign-desc">Produced and coordinated a 14-page Forbes Africa BrandVoice supplement — "Fortifying Africa's Digital Healthcare Revolution" — covering Helium Health's EMR platform, HeliumCredit financing, public health programmes, and impact data from over 1,000 digitised facilities. Managed partner coordination, editorial delivery, and media placement across Africa and the GCC.</p>
+      <div class="campaign-metrics">
+        <span class="metric">Forbes Africa</span>
+        <span class="metric">14 Pages</span>
+        <span class="metric">Brand Communications</span>
+      </div>
+      <a class="campaign-link" href="https://heliumhealth.com" target="_blank">heliumhealth.com →</a>
+    </div>
+
+    <div class="campaign-card">
+      <div class="campaign-employer">Helium Health · 2024</div>
+      <div class="campaign-title">2024 Impact Report</div>
+      <p class="campaign-desc">Led communications and brand delivery for Helium Health's 2024 Impact Report — a comprehensive stakeholder document covering digital health advancement, government alliances, $11M+ in healthcare financing, maternal health programmes, and public health expansion across Nigeria, Kenya, and the GCC. Distributed to investors, funders, and institutional partners.</p>
+      <div class="campaign-metrics">
+        <span class="metric">Institutional Comms</span>
+        <span class="metric">Impact Reporting</span>
+      </div>
+      <a class="campaign-link" href="https://heliumhealth.com" target="_blank">heliumhealth.com →</a>
+    </div>
+
+    <div class="campaign-card">
+      <div class="campaign-employer">Moniepoint · 2023</div>
+      <div class="campaign-title">BBNaija All Stars Headline Sponsorship</div>
+      <p class="campaign-desc">Coordinated brand campaign delivery for Moniepoint's headline sponsorship of BBNaija Season 8 — the largest entertainment platform in Africa. Managed brand integration across 3 months of live programming, housemate challenges, and product demonstrations to millions of viewers. The campaign contributed to 150,000 new business accounts and 600,000 app downloads, closing the gap between brand awareness and product adoption for Nigeria's largest consumer fintech.</p>
+      <div class="campaign-metrics">
+        <span class="metric">150K Accounts</span>
+        <span class="metric">600K Downloads</span>
+        <span class="metric">Largest Show in Africa</span>
+      </div>
+      <a class="campaign-link" href="https://moniepoint.com" target="_blank">moniepoint.com →</a>
+    </div>
+
+    <div class="campaign-card">
+      <div class="campaign-employer">Moniepoint · 2023–24</div>
+      <div class="campaign-title">Personal Banking &amp; Savings GTM</div>
+      <p class="campaign-desc">Led go-to-market and ongoing growth strategy for the personal banking product, delivering a 25% adoption increase. Separately developed the GTM strategy for Moniepoint's savings product — aligning messaging, channel strategy, and compliance requirements with product priorities. Tracked end-to-end customer journey (install to first transaction) using Grafana and Customer.io.</p>
+      <div class="campaign-metrics">
+        <span class="metric">+25% Adoption</span>
+        <span class="metric">GTM</span>
+        <span class="metric">Grafana · Customer.io</span>
+      </div>
+      <a class="campaign-link" href="https://moniepoint.com" target="_blank">moniepoint.com →</a>
+    </div>
+
+    <div class="campaign-card">
+      <div class="campaign-employer">Let's Gidi Fest · 2025</div>
+      <div class="campaign-title">End-of-Campaign Performance — Gidi Fest 2025</div>
+      <p class="campaign-desc">Managed digital campaign execution for Let's Gidi Fest 2025 across Meta (whitelisting via Fireboy DML and King Promise, plus dark ads from the event handle). Campaign delivered 600,685 unique reach and 1,140,719 impressions on $6,488 spend — well below the $2.00 CPC benchmark at $0.28 CPC. Produced end-of-campaign PoP report with channel-level breakdown, creative performance analysis, and recommendations for the next cycle.</p>
+      <div class="campaign-metrics">
+        <span class="metric">600K+ Reach</span>
+        <span class="metric">$0.28 CPC</span>
+        <span class="metric">1.14M Impressions</span>
+      </div>
+      <a class="campaign-link" href="https://letsgidifest.com" target="_blank">letsgidifest.com →</a>
+    </div>
+
+    <div class="campaign-card">
+      <div class="campaign-employer">Duke Concept · 2021–22</div>
+      <div class="campaign-title">Burna Boy — Hollywood Bowl &amp; Madison Square Garden</div>
+      <p class="campaign-desc">Supported marketing delivery for Duke Concept's landmark Afrobeats shows: Burna Boy's historic Hollywood Bowl performance (first African solo artist to headline the venue) and his sold-out "One Night in Space" at Madison Square Garden — the first headlining show by a Nigerian artist at MSG. Duke Concept produced both shows in partnership with Live Nation.</p>
+      <div class="campaign-metrics">
+        <span class="metric">Historic Milestone</span>
+        <span class="metric">Live Nation</span>
+        <span class="metric">Hollywood Bowl · MSG</span>
+      </div>
+      <a class="campaign-link" href="https://dukeconcept.com" target="_blank">dukeconcept.com →</a>
+    </div>
+
+    <div class="campaign-card">
+      <div class="campaign-employer">Duke Concept · 2022</div>
+      <div class="campaign-title">Oxlade — From Africa North America Tour</div>
+      <p class="campaign-desc">Ran digital marketing for Duke Concept's Oxlade "From Africa" North American tour, supporting the global breakout of his viral hit "Ku Lo Sa" which cracked the Shazam Top 100 across the US, Netherlands, Canada, and UK, and charted in 70+ cities. Managed Meta paid campaigns and community engagement during his most commercially significant international push.</p>
+      <div class="campaign-metrics">
+        <span class="metric">North America Tour</span>
+        <span class="metric">Paid Social</span>
+        <span class="metric">Global Breakout</span>
+      </div>
+      <a class="campaign-link" href="https://www.thecedar.org/events/duke-concept-presents-oxlade-/-oxlade-from-africa-tour-z47gg" target="_blank">Tour details →</a>
+    </div>
+
+    <div class="campaign-card">
+      <div class="campaign-employer">CcHUB · 2021–22</div>
+      <div class="campaign-title">Pan-African Tech Ecosystem Communications</div>
+      <p class="campaign-desc">Managed communications around CcHUB's growth to a 3-country operation following the iHub (Nairobi) acquisition. Produced press materials, programme communications, and stakeholder narratives translating $25.4M raised by CcHUB-supported startups, $5.89M disbursed across portfolio companies, and 1,460+ jobs created into accessible, media-ready stories.</p>
+      <div class="campaign-metrics">
+        <span class="metric">3 Countries</span>
+        <span class="metric">iHub Acquisition</span>
+        <span class="metric">Ecosystem PR</span>
+      </div>
+      <a class="campaign-link" href="https://cchub.africa" target="_blank">cchub.africa →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── PUBLICATIONS / PRESS COVERAGE ── -->
+<section id="publications">
+  <p class="section-label">Press &amp; Media</p>
+  <h2 class="section-heading">Coverage &amp; Publications</h2>
+  <p style="font-size:0.85rem;color:var(--muted);margin-bottom:28px;">Media coverage of organisations and campaigns Jesutobi has led communications for, and publications produced under her direction.</p>
+
+  <div class="pub-list">
+
+    <div class="pub-item">
+      <div class="pub-year">2025</div>
+      <div class="pub-body">
+        <div class="pub-outlet">Forbes Africa</div>
+        <div class="pub-title">Fortifying Africa's Digital Healthcare Revolution — Helium Health Brand Supplement</div>
+        <p class="pub-context">14-page Forbes Africa BrandVoice supplement produced and coordinated by Jesutobi covering Helium Health's EMR expansion, HeliumCredit financing, maternal health programmes, and public health data. A flagship brand communications output from her current role.</p>
+        <a class="pub-link" href="https://heliumhealth.com" target="_blank">heliumhealth.com</a>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-year">2024</div>
+      <div class="pub-body">
+        <div class="pub-outlet">Helium Health</div>
+        <div class="pub-title">Helium Health 2024 Impact Report</div>
+        <p class="pub-context">Annual stakeholder impact report covering 8 programme areas, 1,000+ digitised facilities, $11M+ in healthcare loans, ARS maternal health tool, and public health expansion. Produced and coordinated under Jesutobi's brand and communications leadership.</p>
+        <a class="pub-link" href="https://heliumhealth.com" target="_blank">heliumhealth.com</a>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-year">2023</div>
+      <div class="pub-body">
+        <div class="pub-outlet">TechCrunch</div>
+        <div class="pub-title">Helium Health Gets $30M, Backed by AXA IM and 23andMe's Anne Wojcicki</div>
+        <p class="pub-context">Major TechCrunch feature on Helium Health's $30M Series B — one of the most significant healthtech fundraises in Africa in 2023. Media relations around this announcement was managed by Helium Health's communications team during the period leading up to Jesutobi's appointment.</p>
+        <a class="pub-link" href="https://techcrunch.com/2023/06/05/helium-health-gets-30m-backed-by-axa-im-and-23andmes-anne-wojcicki/" target="_blank">Read on TechCrunch →</a>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-year">2023</div>
+      <div class="pub-body">
+        <div class="pub-outlet">Brand Communicator · Society Now · NCW · Vanguard</div>
+        <div class="pub-title">Moniepoint Unveiled as BBNaija All Stars Headline Sponsor</div>
+        <p class="pub-context">Widespread Nigerian press coverage of Moniepoint's landmark headline sponsorship of BBNaija Season 8. Jesutobi coordinated brand campaign delivery throughout the 3-month sponsorship, contributing to 150,000 new business accounts and 600,000 app downloads.</p>
+        <a class="pub-link" href="https://brandcom.ng/2023/07/16/bbnaija-all-stars-moniepoint-unveiled-as-headline-sponsor/" target="_blank">Brand Communicator →</a>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-year">2023</div>
+      <div class="pub-body">
+        <div class="pub-outlet">Substack — The Final Draft</div>
+        <div class="pub-title">A Lesson from the Underdogs: Inside Moniepoint's Marketing Strategy</div>
+        <p class="pub-context">In-depth marketing case study analysing how Moniepoint's BBNaija strategy — which Jesutobi was part of executing — turned a sponsorship into a product adoption engine, closing the gap between brand awareness and consumer trust for Nigeria's largest fintech.</p>
+        <a class="pub-link" href="https://thefinaldraftmarketingnewsletter.substack.com/p/a-lesson-from-the-underdogs-inside" target="_blank">Read the case study →</a>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-year">2022</div>
+      <div class="pub-body">
+        <div class="pub-outlet">Rolling Stone</div>
+        <div class="pub-title">From Wizkid to Tems: Afrobeats is Making the World Listen</div>
+        <p class="pub-context">Rolling Stone feature on the global rise of Afrobeats, citing Duke Concept as the production company behind Burna Boy's Hollywood Bowl and Madison Square Garden shows — two campaigns Jesutobi supported during her tenure at Duke Concept.</p>
+        <a class="pub-link" href="https://www.rollingstone.com/music/music-features/afrobeats-global-rise-1282575/" target="_blank">Read on Rolling Stone →</a>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-year">2022</div>
+      <div class="pub-body">
+        <div class="pub-outlet">Pulse Nigeria</div>
+        <div class="pub-title">Duke Concept Announces Partnership with Live Nation</div>
+        <p class="pub-context">Coverage of Duke Concept's landmark partnership with Live Nation — the world's largest concert promotion company — positioning Afrobeats tours for arena-scale production in North America. Jesutobi was Marketing Manager at Duke Concept through this period of historic growth.</p>
+        <a class="pub-link" href="https://www.pulse.ng/articles/entertainment/music/us-based-nigerian-concert-promoter-duke-concept-announces-partnership-with-concert-2024072507130930495" target="_blank">Read on Pulse →</a>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-year">2021</div>
+      <div class="pub-body">
+        <div class="pub-outlet">CcHUB Africa</div>
+        <div class="pub-title">2021 in Review: Building a Pan-African Startup Support Platform</div>
+        <p class="pub-context">CcHUB's 2021 year-in-review, covering $5.89M disbursed to startups, $25.4M raised by portfolio companies, and 1,460+ jobs created. Jesutobi managed communications and programme narratives during this period as Communications Manager.</p>
+        <a class="pub-link" href="https://cchub.africa/building-a-pan-african-startup-support-platform/" target="_blank">cchub.africa →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── WORK SAMPLES ── -->
+<section id="samples">
+  <p class="section-label">Documents &amp; Reports</p>
+  <h2 class="section-heading">Work Samples</h2>
+  <p style="font-size:0.85rem;color:var(--muted);margin-bottom:28px;">Primary documents produced and coordinated by Jesutobi, available on request or through the links below.</p>
+
+  <div class="samples-grid">
+
+    <div class="sample-card">
+      <div class="sample-type">Campaign Report · 2025</div>
+      <div class="sample-title">Let's Gidi Fest 2025 — End of Campaign Performance Report</div>
+      <p class="sample-desc">Full performance report including KPI scorecard, channel-level data (whitelisting vs dark ads), creative analysis, and strategic recommendations. $6,488 spend · 600K+ reach · $0.28 CPC · 1.14M impressions.</p>
+    </div>
+
+    <div class="sample-card">
+      <div class="sample-type">Brand Publication · 2025</div>
+      <div class="sample-title">Forbes Africa Helium Health Supplement</div>
+      <p class="sample-desc">14-page BrandVoice supplement in Forbes Africa covering Helium Health's platform, healthcare financing, public health programmes, and impact data. Produced and coordinated by Jesutobi.</p>
+      <a class="sample-link" href="https://heliumhealth.com" target="_blank">heliumhealth.com →</a>
+    </div>
+
+    <div class="sample-card">
+      <div class="sample-type">Impact Report · 2024</div>
+      <div class="sample-title">Helium Health 2024 Impact Report</div>
+      <p class="sample-desc">70-page annual stakeholder report covering 8 programme areas across Nigeria, Kenya, and the GCC. Includes EMR expansion data, maternal health outcomes, HeliumCredit performance, and ecosystem partnerships.</p>
+      <a class="sample-link" href="https://heliumhealth.com" target="_blank">heliumhealth.com →</a>
+    </div>
+
+    <div class="sample-card">
+      <div class="sample-type">CV / Resume</div>
+      <div class="sample-title">Jesutobi Kusa — Curriculum Vitae</div>
+      <p class="sample-desc">ATS-formatted resume covering 10+ years across healthcare, fintech, technology, and live entertainment. Available in two versions: general brand/communications focus and a tailored version for campaign and account management roles.</p>
+    </div>
+
+    <div class="sample-card">
+      <div class="sample-type">Case Study · 2023</div>
+      <div class="sample-title">Moniepoint BBNaija All Stars — Campaign Case Study</div>
+      <p class="sample-desc">Third-party marketing analysis of the Moniepoint BBNaija strategy, covering brand integration, product adoption mechanics, and the audience trust-building playbook. Outcome: 150,000 accounts and 600,000 downloads.</p>
+      <a class="sample-link" href="https://thefinaldraftmarketingnewsletter.substack.com/p/a-lesson-from-the-underdogs-inside" target="_blank">Read analysis →</a>
+    </div>
+
+    <div class="sample-card">
+      <div class="sample-type">Ecosystem Report · 2021</div>
+      <div class="sample-title">CcHUB 2021 Annual Review</div>
+      <p class="sample-desc">Pan-African startup support platform review covering $5.89M in startup disbursements, $25.4M raised by portfolio companies, and operations across 17 African countries. Communications coordinated by Jesutobi.</p>
+      <a class="sample-link" href="https://cchub.africa/building-a-pan-african-startup-support-platform/" target="_blank">Read report →</a>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>Jesutobi Olutola Kusa · Lagos, Nigeria · <a href="mailto:olutolakusa@gmail.com">olutolakusa@gmail.com</a> · <a href="https://linkedin.com/in/olutolakusa" target="_blank">LinkedIn</a></p>
+  <p style="margin-top:8px;font-size:0.72rem;">Portfolio compiled April 2026</p>
+</footer>
+
+</body>
+</html>
